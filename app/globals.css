@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/*
+  Dark is the base theme (developer default); light is an explicit opt-in via
+  data-theme="light" on <html>. Tailwind v4 tokens point at CSS variables so a
+  single attribute swap re-themes every utility class.
+*/
+:root {
+  --c-ground: #0f1319;
+  --c-surface: #161b22;
+  --c-surface2: #1d232c;
+  --c-line: #2e3641;
+  --c-line-soft: #232a33;
+  --c-ink: #e3e7ec;
+  --c-mid: #98a2ae;
+  --c-faint: #6e7883;
+  --c-accent: #e0913a;
+  --c-accent-wash: #2a2118;
+  --c-teal: #4fb0a6;
+  --c-teal-wash: #152522;
+  --c-bad: #d9705c;
+  --c-bad-wash: #2a1b18;
+  --c-code: #12171e;
+  --c-sel: #33291b;
+}
+
+[data-theme='light'] {
+  --c-ground: #eef0f3;
+  --c-surface: #ffffff;
+  --c-surface2: #e4e7eb;
+  --c-line: #c9cfd7;
+  --c-line-soft: #dfe3e9;
+  --c-ink: #12161b;
+  --c-mid: #4e5761;
+  --c-faint: #78828e;
+  --c-accent: #a9541b;
+  --c-accent-wash: #f4e5d8;
+  --c-teal: #1b6862;
+  --c-teal-wash: #d8e9e7;
+  --c-bad: #96382b;
+  --c-bad-wash: #f3dcd7;
+  --c-code: #f5f6f8;
+  --c-sel: #f0dec9;
+}
+
+@theme inline {
+  --color-ground: var(--c-ground);
+  --color-surface: var(--c-surface);
+  --color-surface2: var(--c-surface2);
+  --color-line: var(--c-line);
+  --color-linesoft: var(--c-line-soft);
+  --color-ink: var(--c-ink);
+  --color-mid: var(--c-mid);
+  --color-faint: var(--c-faint);
+  --color-accent: var(--c-accent);
+  --color-accentwash: var(--c-accent-wash);
+  --color-teal: var(--c-teal);
+  --color-tealwash: var(--c-teal-wash);
+  --color-bad: var(--c-bad);
+  --color-badwash: var(--c-bad-wash);
+  --color-code: var(--c-code);
+  --color-sel: var(--c-sel);
+
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas,
+    monospace;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, ui-serif, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--c-ground);
+  color: var(--c-ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/*
+  Cartoon stage. Movement between steps is a CSS transition on left/top (see
+  StoryStage); these keyframes are the idle life on top of it — a cook bobbing
+  while chopping, a waiter swaying while he does nothing useful.
+*/
+@keyframes trace-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14%);
+  }
+}
+@keyframes trace-sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes trace-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes trace-ring {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--c-accent),
+      0 0 10px 0 var(--c-accent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--c-accent),
+      0 0 18px 3px var(--c-accent);
+  }
+}
+
+.stage {
+  background-image: radial-gradient(circle at 50% 0%, var(--c-surface2), var(--c-code) 70%);
+}
+.zone-neutral {
+  background-color: color-mix(in oklab, var(--c-line) 14%, transparent);
+}
+.zone-warm {
+  background-color: color-mix(in oklab, var(--c-accent) 8%, transparent);
+}
+.zone-cool {
+  background-color: color-mix(in oklab, var(--c-teal) 8%, transparent);
+}
+
+/* Solid arrows draw themselves in; dashed ones read as "a reference to". */
+.link-flow {
+  stroke-dasharray: 240;
+  animation: trace-draw 0.6s ease-out both;
+}
+.link-ref {
+  stroke-dasharray: 5 4;
+}
+
+/* Only actors new to this step pop in; the rest keep their element and slide. */
+.actor {
+  animation: trace-pop 0.35s ease-out both;
+}
+.actor-focus .sprite {
+  border-radius: 999px;
+  animation: trace-ring 1.8s ease-in-out infinite;
+}
+.actor .sprite {
+  display: inline-block;
+}
+.actor-busy .sprite {
+  animation: trace-bob 0.9s ease-in-out infinite;
+}
+.actor-waiting .sprite {
+  animation: trace-sway 2.2s ease-in-out infinite;
+  opacity: 0.7;
+}
+.actor-happy .sprite {
+  animation: trace-bob 1.7s ease-in-out infinite;
+  filter: drop-shadow(0 0 7px var(--c-teal));
+}
+.actor-sad .sprite {
+  filter: drop-shadow(0 0 7px var(--c-bad));
+  opacity: 0.85;
+}
+.actor .bubble {
+  animation: trace-pop 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
