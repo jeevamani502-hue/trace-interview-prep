@@ -7,10 +7,13 @@ import {
   stringImmutableStory,
   valueVsReferenceStory,
 } from './csharp-basics';
+import { valueTaskStory } from './csharp-advanced-async';
 import { diHotelStory } from './csharp-di';
-import { deferredExecutionStory } from './csharp-linq';
+import { eventsStory, throwStory } from './csharp-errors-events';
+import { deferredExecutionStory, expressionTreeStory } from './csharp-linq';
 import { disposableStory, gcGenerationsStory, spanStory } from './csharp-memory';
 import { interfaceVsAbstractStory, overrideVsNewStory } from './csharp-oop';
+import { dictionaryStory, recordsStory } from './csharp-records-collections';
 import { raceConditionStory } from './csharp-threading';
 import { sqlIndexStory, sqlOrderStory } from './sql';
 import { gilKnifeStory } from './python';
@@ -37,9 +40,15 @@ const ALL: Story[] = [
   asyncRestaurantStory,
   blockingRestaurantStory,
   diHotelStory,
+  throwStory,
+  eventsStory,
+  dictionaryStory,
+  recordsStory,
   gcGenerationsStory,
   disposableStory,
   raceConditionStory,
+  valueTaskStory,
+  expressionTreeStory,
   spanStory,
   // Everything else.
   sqlOrderStory,

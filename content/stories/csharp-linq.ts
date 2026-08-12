@@ -89,3 +89,101 @@ export const deferredExecutionStory: Story = {
     'IQueryable turns your lambda into an expression tree the provider translates into SQL; IEnumerable runs it in memory. Casting to IEnumerable too early silently moves the filtering from the database into your process.',
   ],
 };
+
+export const expressionTreeStory: Story = {
+  conceptId: 'csharp/linq/expression-trees',
+  key: 'sealed',
+  label: 'Sealed box vs written sentence',
+  analogy: 'a sealed machine versus the same instructions written down',
+  zones: [
+    { id: 'you', label: 'Your code', x: 2, y: 13, w: 42, h: 76 },
+    { id: 'db', label: 'The database', x: 50, y: 13, w: 48, h: 76, tone: 'warm' },
+  ],
+  steps: [
+    {
+      id: 'lambda',
+      title: 'One lambda, two completely different things',
+      caption:
+        'o => o.Total > 100 looks like a single idea. Depending on who you hand it to, it becomes either a sealed machine or a sentence somebody else can read.',
+      inCode: 'The same source compiles to Func<Order,bool> or Expression<Func<Order,bool>> — the parameter type decides.',
+      actors: [
+        { id: 'l', emoji: '🧩', label: 'o => o.Total > 100', x: 22, y: 46, big: true, focus: true },
+      ],
+    },
+    {
+      id: 'func',
+      title: 'As a Func, it is a sealed box',
+      caption:
+        'You can feed it an order and it will answer yes or no. You cannot open it and see what question it is asking.',
+      inCode: 'Func<T,bool> is compiled IL. It can be executed, never inspected.',
+      actors: [
+        { id: 'box', emoji: '📦', label: 'Func — runs, cannot be read', x: 22, y: 46, big: true },
+        { id: 'in', emoji: '🧾', label: 'an order goes in', x: 22, y: 80 },
+      ],
+      links: [{ from: 'in', to: 'box', label: 'true / false' }],
+    },
+    {
+      id: 'inmemory',
+      title: 'So everything has to come to you to be tested',
+      caption:
+        'The database cannot read the box, so it sends every row across and you open them one at a time at home.',
+      inCode:
+        'IEnumerable takes a Func, so filtering happens in your process. Four million rows travel to discard 3,999,988 of them.',
+      actors: [
+        { id: 'box', emoji: '📦', label: 'Func', x: 22, y: 40, big: true },
+        { id: 'rows', emoji: '🚚', label: 'all 4,000,000 rows', x: 60, y: 62, mood: 'sad' },
+        { id: 'db', emoji: '🗄️', label: 'SELECT * FROM orders', x: 84, y: 40, mood: 'sad' },
+      ],
+      links: [{ from: 'db', to: 'box', tone: 'bad', label: 'everything travels' }],
+    },
+    {
+      id: 'expression',
+      title: 'As an Expression, it is the sentence written down',
+      caption:
+        'The same idea, but recorded as a structure you can walk: a comparison, on the left a property, on the right the number 100.',
+      inCode:
+        'The compiler builds an expression tree object instead of IL — GreaterThan(Property(o, "Total"), Constant(100)).',
+      actors: [
+        { id: 'tree', emoji: '🌳', label: 'Expression tree', x: 22, y: 36, big: true, focus: true },
+        { id: 'n1', emoji: '🔤', label: 'o.Total', x: 12, y: 76 },
+        { id: 'n2', emoji: '🔢', label: '100', x: 34, y: 76 },
+      ],
+      links: [
+        { from: 'tree', to: 'n1', dashed: true },
+        { from: 'tree', to: 'n2', dashed: true, label: '>' },
+      ],
+    },
+    {
+      id: 'sql',
+      title: 'And a readable sentence can be translated',
+      caption:
+        'The provider walks the structure, recognises each piece, and writes the same question in the database\u2019s own language. Only matching rows come back.',
+      inCode:
+        'This is what IQueryable is for: EF Core translates the tree into WHERE Total > 100 and the filtering happens where the data lives.',
+      actors: [
+        { id: 'tree', emoji: '🌳', label: 'Expression tree', x: 22, y: 46, big: true },
+        { id: 'sql', emoji: '📜', label: 'WHERE Total > 100', x: 74, y: 40, big: true, mood: 'happy' },
+        { id: 'rows', emoji: '🧾', label: '12 rows come back', x: 74, y: 78, mood: 'happy' },
+      ],
+      links: [{ from: 'tree', to: 'sql', tone: 'good', label: 'translated' }],
+    },
+    {
+      id: 'untranslatable',
+      title: 'Which is why some perfectly good C# will not translate',
+      caption:
+        'Call one of your own methods inside the query and the provider reaches a part of the sentence it cannot read. It either refuses, or quietly gives up and fetches everything.',
+      inCode:
+        'Expression trees can only express what the provider understands. EF Core throws rather than silently switching to client evaluation — that behaviour changed precisely because the silent version caused outages.',
+      actors: [
+        { id: 'tree', emoji: '🌳', label: 'IsSpecial(o) — unknown node', x: 24, y: 46, big: true, mood: 'sad' },
+        { id: 'err', emoji: '⚠️', label: 'could not be translated', x: 74, y: 46, big: true, mood: 'sad', focus: true },
+      ],
+      links: [{ from: 'tree', to: 'err', tone: 'bad' }],
+    },
+  ],
+  sayThis: [
+    'A lambda assigned to Func is compiled code you can only execute; assigned to Expression it is a data structure describing the code, which something else can read.',
+    'That is the whole difference between IEnumerable and IQueryable: one runs your compiled predicate in memory, the other translates the expression tree into SQL so the database does the filtering.',
+    'It also explains the failure mode — calling your own method inside a query produces a node the provider cannot translate, so EF Core throws rather than silently pulling the whole table into memory.',
+  ],
+};

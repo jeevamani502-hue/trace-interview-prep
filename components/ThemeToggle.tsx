@@ -25,10 +25,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => apply(theme === 'dark' ? 'light' : 'dark')}
-      className="border-line text-mid hover:border-accent hover:text-accent rounded-sm border px-2.5 py-1 font-mono text-xs"
+      className="border-line bg-surface2 text-mid hover:border-accent hover:text-accent cursor-pointer rounded-full border px-2.5 py-1.5 text-[13px] transition-colors"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
     >
-      {theme === 'dark' ? 'light' : 'dark'}
+      {theme === 'dark' ? '☀' : '☾'}
     </button>
   );
 }

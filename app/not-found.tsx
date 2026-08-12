@@ -1,28 +1,18 @@
 import Link from 'next/link';
+import { UIText } from '@/components/ui/Text';
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-20">
-      <p className="text-accent font-mono text-[11px] tracking-[0.16em] uppercase">404</p>
-      <h1 className="text-ink mt-3 mb-3 font-serif text-[28px] font-normal">
-        There is nothing at this address.
-      </h1>
-      <p className="text-mid m-0 font-sans text-[14px] leading-relaxed">
-        The concept you were looking for may not have been written yet — the catalogue lists what is
-        planned alongside what is ready.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3 font-sans text-[13px]">
-        <Link
-          href="/"
-          className="border-accent bg-accent text-ground rounded-sm border px-3 py-1.5 font-semibold no-underline hover:opacity-90"
-        >
-          Start over
+    <main className="mx-auto max-w-2xl px-5 py-20 sm:px-6">
+      <p className="grad-text text-[52px] font-bold">404</p>
+      <UIText k="notFoundTitle" as="h1" className="text-ink mt-2 mb-3 text-[28px]" />
+      <UIText k="notFoundBody" as="p" className="text-mid m-0 text-[14.5px] leading-relaxed" />
+      <div className="mt-7 flex flex-wrap gap-3 text-[13px]">
+        <Link href="/" className="btn-primary rounded-full px-5 py-2.5 no-underline">
+          <UIText k="notFoundHome" />
         </Link>
-        <Link
-          href="/track/csharp"
-          className="border-line text-mid hover:border-accent hover:text-accent rounded-sm border px-3 py-1.5 no-underline"
-        >
-          The C# ladder
+        <Link href="/track/csharp" className="btn-ghost rounded-full px-4 py-2.5 no-underline">
+          <UIText k="notFoundLadder" />
         </Link>
       </div>
     </main>

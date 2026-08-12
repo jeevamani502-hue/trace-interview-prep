@@ -16,11 +16,12 @@ const LINK_COLOR = {
 } as const;
 
 /**
- * The cartoon. Actors are absolutely positioned in percent, so moving one
- * between steps is a CSS transition of `left`/`top` — the waiter visibly walks
- * to the kitchen rather than teleporting. Reduced motion is handled globally
- * (globals.css collapses every duration), so this stays a plain diagram for
- * anyone who asked for that.
+ * The animation itself.
+ *
+ * Actors are absolutely positioned in percent, so moving one between steps is a
+ * transition of left/top with a slight overshoot — the sprite walks rather than
+ * cuts. Everything else on the stage is deliberately quiet: soft zone cards,
+ * thin arrows, one accent ring at most, so the eye goes to what moved.
  */
 export function StoryStage({
   zones,
@@ -40,20 +41,20 @@ export function StoryStage({
     );
 
   return (
-    <div className="border-line bg-code stage relative aspect-[16/10] max-h-[520px] min-h-[300px] w-full overflow-hidden rounded-md border">
+    <div className="stage border-line relative aspect-[16/10] max-h-[540px] min-h-[320px] w-full overflow-hidden rounded-2xl border">
       {zones.map((z) => (
         <div
           key={z.id}
-          className={`absolute rounded-lg border border-dashed ${ZONE_TONE[z.tone ?? 'neutral']}`}
+          className={`zone ${ZONE_TONE[z.tone ?? 'neutral']} absolute`}
           style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%` }}
         >
-          <span className="text-faint absolute top-1.5 left-2.5 font-mono text-[10px] tracking-[0.1em] uppercase">
+          <span className="text-faint bg-surface/70 absolute top-2 left-3 rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wide">
             {z.label}
           </span>
         </div>
       ))}
 
-      {/* Arrows sit under the sprites so an arrowhead never hides a face. */}
+      {/* Arrows sit under the sprites so an arrowhead never covers a face. */}
       <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           {(['neutral', 'good', 'bad'] as const).map((tone) => (
@@ -81,8 +82,9 @@ export function StoryStage({
               x2={`${to.x}%`}
               y2={`${to.y}%`}
               className={link.dashed ? 'link-ref' : 'link-flow'}
-              style={{ stroke: LINK_COLOR[tone] }}
-              strokeWidth={1.5}
+              style={{ stroke: LINK_COLOR[tone], opacity: 0.85 }}
+              strokeWidth={1.75}
+              strokeLinecap="round"
               markerEnd={`url(#${uid}-${tone})`}
             />
           );
@@ -94,7 +96,7 @@ export function StoryStage({
         .map(({ link, from, to }) => (
           <span
             key={`label-${link.from}-${link.to}`}
-            className="border-line bg-surface text-mid absolute -translate-x-1/2 -translate-y-1/2 rounded-sm border px-1.5 py-0.5 font-mono text-[9.5px] whitespace-nowrap"
+            className="border-line bg-surface text-mid absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2 py-0.5 text-[10px] font-medium whitespace-nowrap shadow-sm"
             style={{ left: `${(from.x + to.x) / 2}%`, top: `${(from.y + to.y) / 2}%` }}
           >
             {link.label}
@@ -104,23 +106,23 @@ export function StoryStage({
       {actors.map((a) => (
         <div
           key={a.id}
-          className={`actor actor-${a.mood ?? 'idle'} ${a.focus ? 'actor-focus' : ''} absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-[left,top] duration-700 ease-in-out`}
+          className={`actor actor-${a.mood ?? 'idle'} ${a.focus ? 'actor-focus' : ''} absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center`}
           style={{ left: `${a.x}%`, top: `${a.y}%` }}
         >
           {a.says && (
-            <span className="bubble border-line bg-surface text-ink absolute bottom-full mb-1.5 max-w-[150px] rounded-md border px-2 py-1 text-center font-sans text-[11.5px] leading-tight">
+            <span className="bubble border-line bg-surface text-ink absolute bottom-full mb-2 max-w-[160px] rounded-2xl rounded-bl-sm border px-2.5 py-1.5 text-center text-[12px] leading-tight shadow-md">
               {a.says}
             </span>
           )}
           <span
             role="img"
             aria-label={a.label ?? a.emoji}
-            className={`sprite leading-none ${a.big ? 'text-[38px] sm:text-[52px]' : 'text-[27px] sm:text-[36px]'}`}
+            className={`sprite leading-none ${a.big ? 'text-[42px] sm:text-[58px]' : 'text-[30px] sm:text-[40px]'}`}
           >
             {a.emoji}
           </span>
           {a.label && (
-            <span className="text-faint mt-0.5 max-w-[112px] text-center font-mono text-[9.5px] leading-tight">
+            <span className="text-mid bg-surface/75 mt-1 max-w-[128px] rounded-full px-2 py-0.5 text-center text-[10px] leading-tight font-medium backdrop-blur-sm">
               {a.label}
             </span>
           )}

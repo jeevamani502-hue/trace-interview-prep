@@ -3,15 +3,18 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { isAudience, type Audience } from '@/content/curriculum';
+import { useLocale } from '@/lib/i18n/core';
+import { conceptTa } from '@/lib/i18n/localize';
+import { useUI } from '@/components/ui/Text';
 import type { ConceptNav } from '@/lib/path';
 import { readLevel } from '@/lib/progress';
 
 /**
  * Which path the reader is on, resolved in the browser.
  *
- * The page itself is a static file and cannot read ?level=, so both of these
- * read it after mount — falling back to the level stored when they chose one,
- * and to plain track order for anyone who arrived by link.
+ * The page is a static file and cannot read ?level=, so these read it after
+ * mount — falling back to the level stored when they chose one, and to plain
+ * track order for anyone who arrived by link.
  */
 function useLevel(): Audience | null {
   const [level, setLevel] = useState<Audience | null>(null);
@@ -22,19 +25,38 @@ function useLevel(): Audience | null {
   return level;
 }
 
-export function PathCrumb({ nav, trackName }: { nav: ConceptNav; trackName?: string }) {
+function useTitle() {
+  const locale = useLocale();
+  return (id: string, en: string) => {
+    const ta = conceptTa(id)?.title;
+    return locale === 'ta' && ta ? ta : en;
+  };
+}
+
+export function PathCrumb({
+  nav,
+  trackName,
+  trackNameTa,
+}: {
+  nav: ConceptNav;
+  trackName?: string;
+  trackNameTa?: string;
+}) {
   const level = useLevel();
+  const locale = useLocale();
+  const t = useUI();
   const pos = level ? nav[level] : null;
+  const name = locale === 'ta' && trackNameTa ? trackNameTa : trackName;
 
   return (
-    <nav className="text-faint mb-5 flex flex-wrap items-center gap-x-2 font-mono text-[11px]">
+    <nav className="text-faint mb-6 flex flex-wrap items-center gap-x-2 text-[12px]">
       <Link href={level ? `/path/${level}` : '/'} className="hover:text-accent no-underline">
-        {level ? 'your path' : 'home'}
+        {level ? t('crumbYourPath') : t('crumbHome')}
       </Link>
-      {trackName && <span>/ {trackName}</span>}
+      {name && <span>· {name}</span>}
       {pos && pos.index >= 0 && (
-        <span className="text-accent ml-auto">
-          {pos.index + 1} of {pos.total}
+        <span className="bg-accentwash text-accent ml-auto rounded-full px-2.5 py-0.5 font-medium">
+          {pos.index + 1} {t('crumbOf')} {pos.total}
         </span>
       )}
     </nav>
@@ -43,31 +65,33 @@ export function PathCrumb({ nav, trackName }: { nav: ConceptNav; trackName?: str
 
 export function PathNav({ nav }: { nav: ConceptNav }) {
   const level = useLevel();
+  const t = useUI();
+  const title = useTitle();
   const chosen = level ? nav[level] : nav.track;
   const suffix = level ? `?level=${level}` : '';
   const { prev, next } = chosen;
 
   return (
-    <nav className="border-linesoft mt-10 flex flex-wrap gap-4 border-t pt-4 font-sans text-[13px]">
+    <nav className="border-linesoft mt-10 flex flex-wrap items-center gap-3 border-t pt-5 text-[13px]">
       {prev && (
-        <Link href={`/learn/${prev.id}${suffix}`} className="text-mid hover:text-accent no-underline">
-          ← {prev.title}
+        <Link
+          href={`/learn/${prev.id}${suffix}`}
+          className="btn-ghost rounded-full px-4 py-2 no-underline"
+        >
+          ← {title(prev.id, prev.title)}
         </Link>
       )}
       {next ? (
         <Link
           href={`/learn/${next.id}${suffix}`}
-          className="border-accent bg-accent text-ground ml-auto rounded-sm border px-3 py-1.5 font-semibold no-underline hover:opacity-90"
+          className="btn-primary ml-auto rounded-full px-5 py-2.5 no-underline"
         >
-          Next: {next.title} →
+          {title(next.id, next.title)} →
         </Link>
       ) : (
         level && (
-          <Link
-            href={`/path/${level}`}
-            className="border-line text-mid hover:border-accent hover:text-accent ml-auto rounded-sm border px-3 py-1.5 no-underline"
-          >
-            Back to your path
+          <Link href={`/path/${level}`} className="btn-ghost ml-auto rounded-full px-4 py-2 no-underline">
+            {t('pathBackTo')}
           </Link>
         )
       )}
@@ -76,11 +100,12 @@ export function PathNav({ nav }: { nav: ConceptNav }) {
 }
 
 /**
- * The code trace, collapsed by default and opened for readers who said they
- * are experienced. Static HTML cannot know that, so it opens after mount.
+ * The code trace, collapsed by default and opened for readers who said they are
+ * experienced. Static HTML cannot know that, so it opens after mount.
  */
 export function AdvancedSection({ children }: { children: React.ReactNode }) {
   const level = useLevel();
+  const t = useUI();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (level === 'experienced') setOpen(true);
@@ -90,16 +115,13 @@ export function AdvancedSection({ children }: { children: React.ReactNode }) {
     <details
       open={open}
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
-      className="border-line bg-surface mt-8 rounded-md border"
+      className="card mt-8 overflow-hidden"
     >
-      <summary className="text-mid hover:text-accent cursor-pointer px-4 py-3 font-sans text-[13.5px]">
-        Show the technical version — real code, threads, step by step
+      <summary className="text-mid hover:text-accent cursor-pointer px-5 py-4 text-[13.5px]">
+        {t('technicalTitle')}
       </summary>
-      <div className="px-4 pb-4">
-        <p className="text-faint mt-0 mb-3 font-sans text-[12.5px]">
-          Same story, no analogy. This is the level of detail an interviewer digs into once your
-          first answer lands.
-        </p>
+      <div className="px-5 pb-5">
+        <p className="text-faint mt-0 mb-4 text-[12.5px]">{t('technicalLead')}</p>
         {children}
       </div>
     </details>

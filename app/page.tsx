@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LevelPicker } from '@/components/LevelPicker';
+import { UIText } from '@/components/ui/Text';
 import { TRACKS, type Audience } from '@/content/curriculum';
 import { isReady, readyPath } from '@/lib/path';
 
@@ -12,51 +13,44 @@ export default function HomePage() {
   const csharpReady = csharp?.concepts.filter((c) => isReady(c.id)).length ?? 0;
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-accent font-mono text-[11px] tracking-[0.16em] uppercase">
-        Interview preparation
-      </p>
-      <h1 className="text-ink mt-3 mb-4 font-serif text-[34px] leading-[1.15] font-normal">
-        Understand it as a story first. Then say it like an engineer.
-      </h1>
-      <p className="text-mid m-0 font-sans text-[15px] leading-relaxed">
-        Every concept here is a small cartoon you step through — a restaurant, a phone book, a
-        kitchen with one knife. Once the picture makes sense, you get the exact words to use in the
-        interview, and the real code underneath if you want it.
-      </p>
+    <main className="mx-auto max-w-3xl px-5 py-14 sm:px-6 sm:py-20">
+      <span className="border-line bg-surface text-accent inline-block rounded-full border px-3 py-1 text-[11.5px] font-medium">
+        <UIText k="homeEyebrow" />
+      </span>
 
-      <h2 className="text-ink mt-10 mb-4 font-serif text-[19px] font-normal">
-        Where are you right now?
-      </h2>
+      <UIText
+        k="homeTitle"
+        as="h1"
+        className="text-ink mt-5 mb-4 text-[34px] leading-[1.12] sm:text-[44px]"
+      />
+      <UIText k="homeLead" as="p" className="text-mid m-0 max-w-2xl text-[15.5px] leading-relaxed" />
+
+      <UIText k="homeWhere" as="h2" className="text-ink mt-12 mb-4 text-[20px]" />
       <LevelPicker counts={counts} />
 
       {csharp && (
         <Link
           href="/track/csharp"
-          className="border-accent bg-surface hover:bg-surface2 mt-4 block rounded-md border p-5 no-underline transition-colors"
+          className="card card-hover mt-4 block overflow-hidden p-5 no-underline sm:p-6"
         >
-          <span className="text-accent font-mono text-[10px] tracking-[0.14em] uppercase">
-            In depth right now
+          <span className="text-accent text-[11px] font-semibold tracking-wide">
+            <UIText k="homeInDepth" />
           </span>
-          <span className="text-ink mt-1.5 block font-serif text-[20px]">
-            C# — the whole ladder, beginner to expert
-          </span>
-          <span className="text-mid mt-1 block font-sans text-[13px] leading-relaxed">
-            What a variable actually holds, all the way to allocation-free parsing. {csharpReady} of{' '}
-            {csharp.concepts.length} concepts have their cartoon; the rest are on the map. →
+          <UIText k="homeCsharpTitle" as="h3" className="text-ink mt-2 mb-1.5 text-[21px]" />
+          <UIText k="homeCsharpBody" as="p" className="text-mid m-0 text-[13.5px] leading-relaxed" />
+          <span className="text-faint mt-3 block text-[12px]">
+            {csharpReady} / {csharp.concepts.length} →
           </span>
         </Link>
       )}
 
-      <ol className="text-mid m-0 mt-10 list-none p-0 font-sans text-[13.5px] leading-relaxed">
-        {[
-          'Pick fresher or experienced — that decides the order you meet things in.',
-          'Work down the path. Each concept is one cartoon, five to eight steps, arrow keys to move.',
-          'Read the "say this" lines at the bottom. That is the interview answer, in sentences.',
-        ].map((line, i) => (
-          <li key={line} className="border-linesoft flex gap-3 border-b py-2.5">
-            <span className="text-accent shrink-0 font-mono text-[12px]">{i + 1}</span>
-            {line}
+      <ol className="m-0 mt-12 list-none space-y-3 p-0">
+        {(['homeHow1', 'homeHow2', 'homeHow3'] as const).map((k, i) => (
+          <li key={k} className="flex gap-3.5">
+            <span className="border-accent text-accent mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold">
+              {i + 1}
+            </span>
+            <UIText k={k} as="span" className="text-mid text-[14px] leading-relaxed" />
           </li>
         ))}
       </ol>

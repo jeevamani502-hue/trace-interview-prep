@@ -4,9 +4,11 @@ import { MarkVisited } from '@/components/MarkVisited';
 import { AdvancedSection, PathCrumb, PathNav } from '@/components/PathNav';
 import { ScenarioSwitcher } from '@/components/trace/ScenarioSwitcher';
 import { StoryPlayer } from '@/components/story/StoryPlayer';
+import { CText, UIText } from '@/components/ui/Text';
 import { ALL_CONCEPTS, conceptById, trackOf } from '@/content/curriculum';
 import { bundleFor } from '@/content/registry';
 import { storiesFor } from '@/content/stories';
+import { conceptTa, trackTa } from '@/lib/i18n/localize';
 import { navFor } from '@/lib/path';
 
 interface PageProps {
@@ -39,42 +41,61 @@ export default async function ConceptPage({ params }: PageProps) {
   const stories = storiesFor(conceptId);
   const bundle = bundleFor(conceptId);
   const nav = navFor(conceptId);
+  const ta = conceptTa(conceptId);
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-10">
+    <main className="mx-auto max-w-3xl px-5 py-8 sm:px-6 sm:py-12">
       <MarkVisited conceptId={conceptId} />
-      <PathCrumb nav={nav} trackName={track?.name} />
+      <PathCrumb
+        nav={nav}
+        trackName={track?.name}
+        trackNameTa={track ? trackTa(track.id)?.name : undefined}
+      />
 
-      <header className="mb-5 max-w-3xl">
-        <h1 className="text-ink m-0 font-serif text-[27px] leading-tight font-normal">
-          {concept.title}
-        </h1>
-        <p className="text-mid mt-2 mb-0 font-sans text-[14px] leading-relaxed">{concept.hook}</p>
+      <header className="mb-6">
+        <CText
+          en={concept.title}
+          ta={ta?.title}
+          as="h1"
+          className="text-ink m-0 text-[28px] leading-tight sm:text-[33px]"
+        />
+        <CText
+          en={concept.hook}
+          ta={ta?.hook}
+          as="p"
+          className="text-mid mt-3 mb-0 text-[14.5px] leading-relaxed"
+        />
       </header>
 
       {stories && stories.length > 0 ? (
         <StoryPlayer stories={stories} />
       ) : (
-        <div className="border-line bg-surface rounded-md border p-6">
-          <p className="text-accent m-0 font-mono text-[11px] tracking-wider uppercase">
-            No cartoon for this one yet
-          </p>
-          <p className="text-mid mt-2 mb-0 max-w-xl font-sans text-[13.5px] leading-relaxed">
-            This concept is on the map but its story has not been drawn yet.
-            {bundle ? ' The technical walkthrough below is ready, though.' : ''}
-          </p>
+        <div className="card p-6">
+          <UIText k="noStoryTitle" as="p" className="text-accent m-0 text-[12px] font-semibold" />
+          <UIText
+            k="noStoryBody"
+            as="p"
+            className="text-mid mt-2 mb-0 max-w-xl text-[13.5px] leading-relaxed"
+          />
         </div>
       )}
 
       {concept.prompts && concept.prompts.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-faint m-0 mb-2 font-mono text-[10px] tracking-[0.12em] uppercase">
-            Questions this answers
-          </h2>
-          <ul className="border-linesoft m-0 list-none border-t p-0">
-            {concept.prompts.map((p) => (
-              <li key={p} className="border-linesoft text-ink border-b py-2 font-sans text-[13.5px]">
-                {p}
+          <UIText
+            k="questionsTitle"
+            as="h2"
+            className="text-faint m-0 mb-3 text-[11px] font-semibold tracking-wide uppercase"
+          />
+          <ul className="m-0 list-none space-y-2 p-0">
+            {concept.prompts.map((p, i) => (
+              <li key={p} className="card flex items-start gap-3 px-4 py-3">
+                <span className="text-accent mt-0.5 text-[12px] font-semibold">{i + 1}</span>
+                <CText
+                  en={p}
+                  ta={ta?.prompts?.[i]}
+                  className="text-ink text-[13.5px] leading-snug"
+                />
               </li>
             ))}
           </ul>
