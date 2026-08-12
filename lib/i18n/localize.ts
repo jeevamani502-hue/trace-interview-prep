@@ -38,6 +38,9 @@ export function localizeStory(story: Story, locale: Locale): { story: Story; tra
           title: st?.title ?? step.title,
           caption: st?.caption ?? step.caption,
           inCode: st?.inCode ?? step.inCode,
+          // Falls back to the Tamil caption rather than the English line, so a
+          // played scene never switches language mid-sentence.
+          say: st?.say ?? (st?.caption ? undefined : step.say),
           actors: step.actors.map((a) => ({
             ...a,
             label: phrase(locale, a.label),

@@ -52,8 +52,11 @@ const EN = {
   playerBack: 'Back',
   playerNext: 'Next',
   playerPlay: 'Play',
+  playerWatch: 'Watch it',
   playerPause: 'Pause',
   playerReplay: 'Watch again',
+  playerNoVoice:
+    'No voice for this language is installed on this device, so the scene plays with subtitles only.',
   playerInCode: 'In real code',
   playerShowCode: 'Show the code detail',
   playerHideCode: 'Hide the code detail',
@@ -127,8 +130,11 @@ const TA: Partial<Record<UIKey, string>> = {
   playerBack: 'பின்',
   playerNext: 'அடுத்து',
   playerPlay: 'இயக்கு',
+  playerWatch: 'பார்க்கவும்',
   playerPause: 'நிறுத்து',
   playerReplay: 'மீண்டும் பார்',
+  playerNoVoice:
+    'இந்தச் சாதனத்தில் இந்த மொழிக்கான குரல் நிறுவப்படவில்லை, எனவே காட்சி வசனங்களுடன் மட்டும் இயங்கும்.',
   playerInCode: 'உண்மையான குறியீட்டில்',
   playerShowCode: 'குறியீட்டு விளக்கத்தைக் காட்டு',
   playerHideCode: 'குறியீட்டு விளக்கத்தை மறை',

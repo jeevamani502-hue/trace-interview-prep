@@ -334,6 +334,119 @@ h3 {
   animation: trace-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---------- drawn characters ---------- */
+
+@keyframes cartoon-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.2%) scaleY(1.012);
+  }
+}
+@keyframes cartoon-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+/* The mouth is what reads as speech: a fast, slightly irregular open/close. */
+@keyframes cartoon-talk {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  25% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+  75% {
+    transform: scaleY(0.95);
+  }
+}
+@keyframes cartoon-nod {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-1.6deg) translateY(-1px);
+  }
+  70% {
+    transform: rotate(1.6deg) translateY(0.5px);
+  }
+}
+@keyframes cartoon-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-13deg);
+  }
+}
+
+.cartoon {
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.3));
+}
+.cartoon .cartoon-body {
+  transform-origin: 50px 145px;
+  animation: cartoon-breathe 3.6s ease-in-out infinite;
+}
+.cartoon .cartoon-eyes {
+  transform-origin: 50px 36px;
+  animation: cartoon-blink 5.5s ease-in-out infinite;
+}
+.cartoon .cartoon-head {
+  transform-origin: 50px 58px;
+}
+.cartoon .cartoon-mouth {
+  transform-origin: 50px 46px;
+}
+.cartoon.is-talking .cartoon-mouth {
+  animation: cartoon-talk 0.34s ease-in-out infinite;
+}
+.cartoon.is-talking .cartoon-head {
+  animation: cartoon-nod 2.1s ease-in-out infinite;
+}
+.cartoon.is-talking .cartoon-arm-r {
+  transform-origin: 77px 80px;
+  animation: cartoon-arm 2.6s ease-in-out infinite;
+}
+.cartoon-busy .cartoon-arm-l {
+  transform-origin: 22px 80px;
+  animation: cartoon-arm 1.1s ease-in-out infinite;
+}
+.cartoon-waiting .cartoon-body {
+  animation: cartoon-breathe 5.5s ease-in-out infinite;
+}
+
+/* ---------- video mode ---------- */
+
+@keyframes subtitle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.subtitle {
+  animation: subtitle-in 0.3s ease-out both;
+}
+.speaking-ring {
+  animation: trace-ring 1.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

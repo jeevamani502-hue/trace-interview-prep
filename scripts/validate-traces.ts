@@ -207,6 +207,15 @@ function validateStory(story: Story) {
       }
     }
 
+    // A speaker who is not on stage means nobody's mouth moves while the line
+    // is read out — the scene silently loses its point.
+    if (step.speaker && !actorIds.has(step.speaker)) {
+      fail(at, `speaker "${step.speaker}" is not an actor in this step`);
+    }
+    if (step.say && step.say.length > 320) {
+      warn(at, `spoken line is ${step.say.length} chars — long to listen to in one breath`);
+    }
+
     // An arrow to an actor that is not on stage would silently not be drawn.
     for (const link of step.links ?? []) {
       if (!actorIds.has(link.from)) fail(at, `link from unknown actor "${link.from}"`);

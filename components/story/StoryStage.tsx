@@ -2,6 +2,7 @@
 
 import { useId } from 'react';
 import type { SceneActor, SceneLink, Zone } from '@/lib/story/types';
+import { Cartoon } from './Cartoon';
 
 const ZONE_TONE = {
   neutral: 'zone-neutral',
@@ -27,10 +28,13 @@ export function StoryStage({
   zones,
   actors,
   links = [],
+  speaker,
 }: {
   zones: Zone[];
   actors: SceneActor[];
   links?: SceneLink[];
+  /** Actor id currently speaking — their mouth moves. */
+  speaker?: string;
 }) {
   const uid = useId().replace(/:/g, '');
   const at = new Map(actors.map((a) => [a.id, a] as const));
@@ -114,13 +118,24 @@ export function StoryStage({
               {a.says}
             </span>
           )}
-          <span
-            role="img"
-            aria-label={a.label ?? a.emoji}
-            className={`sprite leading-none ${a.big ? 'text-[42px] sm:text-[58px]' : 'text-[30px] sm:text-[40px]'}`}
-          >
-            {a.emoji}
-          </span>
+          {a.character ? (
+            <span className="sprite block" role="img" aria-label={a.label ?? a.character}>
+              <Cartoon
+                role={a.character}
+                mood={a.mood}
+                talking={speaker === a.id}
+                size={a.big ? 92 : 74}
+              />
+            </span>
+          ) : (
+            <span
+              role="img"
+              aria-label={a.label ?? a.emoji}
+              className={`sprite leading-none ${a.big ? 'text-[42px] sm:text-[58px]' : 'text-[30px] sm:text-[40px]'}`}
+            >
+              {a.emoji}
+            </span>
+          )}
           {a.label && (
             <span className="text-mid bg-surface/75 mt-1 max-w-[128px] rounded-full px-2 py-0.5 text-center text-[10px] leading-tight font-medium backdrop-blur-sm">
               {a.label}

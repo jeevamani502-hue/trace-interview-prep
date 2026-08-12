@@ -11,10 +11,26 @@
 
 export type Mood = 'idle' | 'busy' | 'waiting' | 'happy' | 'sad';
 
+/** Drawn people. An actor with a role is rendered as an SVG character. */
+export type CharacterRole =
+  | 'narrator'
+  | 'waiter'
+  | 'waitress'
+  | 'chef'
+  | 'customer'
+  | 'customer2'
+  | 'customer3'
+  | 'clerk'
+  | 'cook'
+  | 'guest';
+
 export interface SceneActor {
   /** Stable across steps — this is what makes the sprite slide instead of jump. */
   id: string;
+  /** Fallback when there is no `character`: props, machines, data. */
   emoji: string;
+  /** Draw this actor as a cartoon person rather than an emoji. */
+  character?: CharacterRole;
   label?: string;
   /** Percent of the stage, 0–100, measured to the centre of the sprite. */
   x: number;
@@ -65,6 +81,16 @@ export interface StoryStep {
   inCode?: string;
   actors: SceneActor[];
   links?: SceneLink[];
+  /**
+   * Who is talking during this step, as an actor id. Their mouth moves while
+   * the line is spoken; with no speaker the narrator delivers it.
+   */
+  speaker?: string;
+  /**
+   * What is said out loud. Defaults to the caption — set it when the scene
+   * works better as dialogue than as narration.
+   */
+  say?: string;
 }
 
 export interface Story {
