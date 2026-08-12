@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(git push *)",
-      "Bash(gh run *)"
+      "Bash(gh run *)",
+      "Bash(mkdir -p scripts)",
+      "Bash(sed \"s#'./content/curriculum'#'../content/curriculum'#; s#'./content/stories'#'../content/stories'#\" /tmp/syllabus-check.ts)",
+      "Bash(python -)"
     ]
   }
 }

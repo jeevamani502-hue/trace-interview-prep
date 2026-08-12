@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "validate:traces": "tsx scripts/validate-traces.ts"
+    "validate:traces": "tsx scripts/validate-traces.ts",
+    "syllabus": "tsx scripts/syllabus-check.ts"
   },
   "dependencies": {
     "next": "15.1.6",
