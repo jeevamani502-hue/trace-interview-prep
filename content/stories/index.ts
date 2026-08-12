@@ -8,6 +8,21 @@ import {
   valueVsReferenceStory,
 } from './csharp-basics';
 import { valueTaskStory } from './csharp-advanced-async';
+import { authStory, solidStory } from './csharp-enterprise';
+import {
+  controlFlowStory,
+  dotnetIntroStory,
+  parametersStory,
+  stackQueueStory,
+  tryCatchStory,
+} from './csharp-foundations';
+import {
+  classesObjectsStory,
+  encapsulationStory,
+  extensionMethodStory,
+  lambdaStory,
+  unitTestStory,
+} from './csharp-oop-tools';
 import { diHotelStory } from './csharp-di';
 import { eventsStory, throwStory } from './csharp-errors-events';
 import { deferredExecutionStory, expressionTreeStory } from './csharp-linq';
@@ -29,13 +44,23 @@ import { agentLoopStory } from './agentic';
  */
 const ALL: Story[] = [
   // C# — the ladder, beginner first.
+  dotnetIntroStory,
   valueVsReferenceStory,
+  controlFlowStory,
+  parametersStory,
+  stackQueueStory,
+  tryCatchStory,
   stringImmutableStory,
   boxingStory,
   nullStory,
   equalityStory,
+  classesObjectsStory,
   interfaceVsAbstractStory,
   overrideVsNewStory,
+  encapsulationStory,
+  lambdaStory,
+  extensionMethodStory,
+  unitTestStory,
   deferredExecutionStory,
   asyncRestaurantStory,
   blockingRestaurantStory,
@@ -50,6 +75,8 @@ const ALL: Story[] = [
   valueTaskStory,
   expressionTreeStory,
   spanStory,
+  solidStory,
+  authStory,
   // Everything else.
   sqlOrderStory,
   sqlIndexStory,

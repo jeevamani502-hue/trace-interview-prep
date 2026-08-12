@@ -282,6 +282,119 @@ export const TA_CONCEPTS: Record<string, ConceptText> = {
     hook: 'readonly, in, மற்றும் நீங்கள் அவற்றை மறக்கும்போது compiler சேர்க்கும் defensive copy-கள்.',
   },
 
+  'csharp/intro/what-is-dotnet': {
+    title: 'Run அழுத்தும்போது உண்மையில் என்ன நடக்கிறது',
+    hook: 'உங்கள் C# ஒருபோதும் processor-ஐ அடைவதில்லை. அது ஒரு இடைநிலை மொழியாக மாறுகிறது, உங்கள் program ஏற்கனவே இயங்கும்போதே ஏதோ ஒன்று அதை மொழிபெயர்க்கிறது.',
+  },
+  'csharp/basics/operators': {
+    title: 'Operator-கள், மற்றும் வாக்கியத்தை முடிக்க மறுப்பது',
+    hook: 'பதில் தெரிந்த கணமே && நின்றுவிடுகிறது. அந்த short-circuit தான் அடுத்த வரியிலேயே null சரிபார்ப்பு உடையாமல் காப்பாற்றுகிறது.',
+  },
+  'csharp/basics/control-flow': {
+    title: 'Control flow: ரயில் பாதையின் மாற்றுமுள்',
+    hook: 'if, switch, for, while, foreach — ஒரே கேள்விக்கு ஐந்து பதில்கள்: ரயில் அடுத்து எந்தப் பாதையில் செல்கிறது?',
+  },
+  'csharp/methods/parameters': {
+    title: 'Method-களும் parameter-களும்: ref, out, in',
+    hook: 'இயல்பாக method-க்கு ஒரு நகல்தான் கிடைக்கும். இந்த மூன்று சொற்கள்தான் அசலைத் தருவதா, காலியை நிரப்பச் சொல்வதா, பார்க்க மட்டும் அனுமதிப்பதா என்பதை முடிவு செய்கின்றன.',
+  },
+  'csharp/collections/stack-queue': {
+    title: 'Stack உம் Queue உம்: தட்டுகளும் வரிசைகளும்',
+    hook: 'ஒன்று புதியதை முதலில் தருகிறது, மற்றொன்று பழையதை. தவறாகத் தேர்ந்தெடுப்பதுதான் undo பொத்தான்களும் job processor-களும் விநோதமாக நடந்து கொள்வதற்குக் காரணம்.',
+  },
+  'csharp/exceptions/try-catch-finally': {
+    title: 'try, catch, finally — எப்போதும் இயங்கும் block',
+    hook: 'ஊஞ்சலுக்குக் கீழே உள்ள பாதுகாப்பு வலை. நீங்கள் வெற்றிகரமாக இறங்கினாலும், விழுந்தாலும் finally இயங்கும் — அதுதான் அதன் முழுக் காரணம்.',
+  },
+  'csharp/io/files': {
+    title: 'File I/O: நீங்கள் மூட வேண்டிய கதவு',
+    hook: 'ஒரு file-ஐத் திறப்பது operating system-இடமிருந்து எதையோ கடன் வாங்குவது. திருப்பித் தர மறந்தால் அடுத்தவருக்கு வெறுமனே மறுக்கப்படும்.',
+  },
+  'csharp/oop/classes-objects': {
+    title: 'Class உம் object உம்: வரைபடமும் கட்டிடமும்',
+    hook: 'ஒரு வரைபடம், பல வீடுகள். constructor, field, `this` பற்றிய அனைத்தும் இந்த இரண்டையும் வேறுபடுத்துவதிலிருந்தே வருகிறது.',
+  },
+  'csharp/oop/properties-encapsulation': {
+    title: 'Property-களும் encapsulation-உம்: கடைக் கவுன்டர்',
+    hook: 'வாடிக்கையாளர்கள் கிடங்கிற்குள் நுழைவதில்லை. Property தான் கவுன்டர் — என்ன கொடுக்கப்படுகிறது, என்ன நிபந்தனையில் என்பதை நீங்கள் முடிவு செய்கிறீர்கள்.',
+  },
+  'csharp/lambdas/func-action': {
+    title: 'Lambda, Func, Action: கையளிக்கக்கூடிய நடத்தை',
+    hook: 'ஒரு argument ஆகக் கொடுக்கும் அளவு சிறிய method — மற்றும் நீங்கள் நினைக்காமலேயே உடன் வரும் captured மாறி.',
+  },
+  'csharp/basics/nullable-tuples': {
+    title: 'Nullable types மற்றும் tuple-கள்',
+    hook: 'int? என்பது HasValue கொடி உள்ள ஒரு struct, reference அல்ல. Tuple என்பது "இரண்டு விஷயங்களைத் திருப்பித் தர வேண்டும்" என்பதற்கு class உருவாக்காத பதில்.',
+  },
+  'csharp/extension-methods': {
+    title: 'Extension method: இணைத்துக் கொள்ளும் கருவி',
+    hook: 'உங்களுக்குச் சொந்தமில்லாத ஒரு type-க்கு method சேர்த்தது போலத் தெரியும். நீங்கள் சேர்க்கவில்லை — உண்மையில் என்ன நடக்கிறது என்பதே அதன் எல்லா ஆச்சரியங்களையும் விளக்குகிறது.',
+  },
+  'csharp/testing/unit-tests': {
+    title: 'Unit testing: ஒரு பாகத்தைச் சோதிக்கும் மேசை',
+    hook: 'Arrange, act, assert. Database தேவைப்படும் சோதனை unit test அல்ல — அது நீங்கள் எழுதாத காரணங்களுக்காகத் தோல்வியடையும் மெதுவான சோதனை.',
+  },
+  'csharp/reflection/attributes': {
+    title: 'Reflection மற்றும் attribute: runtime படிக்கும் லேபிள்கள்',
+    hook: 'Attribute என்பது compiler உங்கள் type மீது ஒட்டும் குறிப்பு. Reflection அதைப் படிக்கும் X-ray — நீங்கள் பயன்படுத்தும் கிட்டத்தட்ட எல்லா framework-உம் இப்படித்தான் வேலை செய்கிறது.',
+  },
+  'csharp/signalr/realtime': {
+    title: 'SignalR: திறந்தே இருக்கும் இணைப்பு',
+    hook: 'சாதாரண HTTP என்பது கடிதமும் பதிலும். இது கீழே வைக்காத தொலைபேசி அழைப்பு, எனவே server முதலில் பேச முடியும்.',
+  },
+  'csharp/blazor/minimal-apis': {
+    title: 'Blazor மற்றும் minimal API-கள்',
+    hook: 'C# எங்கே இயங்குகிறது — உங்கள் server-இலா, browser-இலா — மற்றும் தேவையற்ற சடங்குகளை நீக்கியபின் ஒரு endpoint எப்படி இருக்கும்.',
+  },
+  'csharp/grpc/contracts': {
+    title: 'gRPC: இரு தரப்பும் compile செய்யும் ஒப்பந்தம்',
+    hook: 'HTTP மீது உரை அல்ல. பகிரப்பட்ட schema, binary வடிவம், server-இலிருந்து விலக முடியாத generated client-கள்.',
+  },
+  'csharp/source-generators': {
+    title: 'Source generator: compile நேரத்தில் எழுதப்படும் code',
+    hook: 'Reflection-க்கு மாற்று. இயங்கும்போது உங்கள் type-களை ஆய்வு செய்வதற்குப் பதிலாக, build முடிவதற்கு முன்பே ஏதோ ஒன்று code எழுதுகிறது.',
+  },
+  'csharp/testing/mocking-integration': {
+    title: 'Mock, integration test, ஒவ்வொன்றும் எதை நிரூபிக்கிறது',
+    hook: 'Mock நீங்கள் அழைத்தீர்கள் என்பதை நிரூபிக்கிறது. Integration test அது உண்மையில் வேலை செய்தது என்பதை நிரூபிக்கிறது. இரண்டையும் குழப்புவதுதான் பச்சை நிற suite உடைந்த release-ஐ அனுப்புவதற்குக் காரணம்.',
+  },
+  'csharp/perf/profiling': {
+    title: 'Profiling: சரிசெய்வதற்கு முன் அளவிடுங்கள்',
+    hook: 'மெதுவான வரி கிட்டத்தட்ட ஒருபோதும் நீங்கள் சந்தேகித்தது அல்ல. Benchmark, ஒதுக்கீட்டு எண்ணிக்கை, தவறான loop-ஐ மேம்படுத்தும் பொறி.',
+  },
+  'csharp/architecture/solid-clean': {
+    title: 'Clean architecture மற்றும் SOLID: அம்புகள் எந்தப் பக்கம்',
+    hook: 'இந்த விதிகள் அனைத்தும் ஒரே அறிவுறுத்தலை ஐந்து விதமாகச் சொல்கின்றன — முக்கியமான பகுதி, மாற்றக்கூடிய பகுதியைச் சார்ந்திருக்கக் கூடாது.',
+  },
+  'csharp/patterns/design-patterns': {
+    title: 'Design pattern: மீண்டும் வரும் பிரச்சினைகளுக்கு பெயரிடப்பட்ட தீர்வுகள்',
+    hook: 'Singleton, factory, strategy, observer. புத்திசாலித்தனமான தந்திரங்கள் அல்ல — நீங்கள் ஏற்கனவே தற்செயலாகக் கட்டியவற்றுக்கான பெயர்கள்.',
+  },
+  'csharp/auth/jwt-oauth': {
+    title: 'Authentication மற்றும் authorization: விழா கைப்பட்டை',
+    hook: 'நுழைவாயிலில் ஒரு முறை நீங்கள் யார் என்பதை நிரூபிக்கிறீர்கள். அதன் பிறகு யாரும் passport-ஐப் பார்ப்பதில்லை — கைப்பட்டையைப் பார்க்கிறார்கள், அது கையொப்பமிடப்பட்டது.',
+  },
+  'csharp/microservices/boundaries': {
+    title: 'Microservices: ஒரு சமையலறையா, food court-ஆ?',
+    hook: 'ஒரு system-ஐப் பிரிப்பது அதன் தோல்விகளையும் பிரிக்கிறது. கடினமான பகுதி ஒருபோதும் code அல்ல — நடுவில் நீங்கள் வைத்த network தான்.',
+  },
+  'csharp/caching/rate-limiting': {
+    title: 'Caching மற்றும் rate limiting',
+    hook: 'ஆவணக் காப்பகத்திற்கு இருமுறை நடக்க வேண்டாம் என்பதற்காக வரவேற்பில் ஒரு குறிப்பு — மேலும் ஒரே பார்வையாளர் முழு கட்டிடத்தையும் ஆக்கிரமிக்காமல் இருக்க ஒரு turnstile.',
+  },
+  'csharp/hosting/background-services': {
+    title: 'Background service மற்றும் hosted worker',
+    hook: 'இரவுப் பணி: request இல்லாமல் இயங்கும், restart-ஐத் தாண்டி வாழும், நிறுத்தும்படி பணிவாகச் சொல்லப்பட வேண்டிய வேலை.',
+  },
+  'csharp/cloud/functions': {
+    title: 'Cloud integration: Azure Functions மற்றும் Lambda',
+    hook: 'சூடாக வைக்க server இல்லை, அதற்குப் பதிலாக நீங்கள் செலுத்தும் cold start. Serverless உண்மையில் எதில் சிறந்தது, எதில் இல்லை.',
+  },
+  'csharp/ddd/aggregates': {
+    title: 'Domain-driven design: aggregate-களும் எல்லைகளும்',
+    hook: 'எந்த object-கள் ஒன்றாக மாற அனுமதிக்கப்படுகின்றன, ஒரு நிலையான உலகம் எங்கே முடிந்து அடுத்தது எங்கே தொடங்குகிறது.',
+  },
+
   // ---------- மற்ற track-கள் ----------
   'angular/change-detection/zone': {
     title: 'Zone.js browser-ஐ patch செய்கிறது, பிறகு எல்லாவற்றையும் சரிபார்க்கிறது',
