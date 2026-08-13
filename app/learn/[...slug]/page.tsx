@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MarkVisited } from '@/components/MarkVisited';
-import { AdvancedSection, PathCrumb, PathNav } from '@/components/PathNav';
+import { OptionalAnimation, PathCrumb, PathNav } from '@/components/PathNav';
+import { LessonSection } from '@/components/lesson/LessonSection';
 import { ScenarioSwitcher } from '@/components/trace/ScenarioSwitcher';
 import { StoryPlayer } from '@/components/story/StoryPlayer';
 import { CText, UIText } from '@/components/ui/Text';
 import { ALL_CONCEPTS, conceptById, trackOf } from '@/content/curriculum';
+import { writtenLesson } from '@/content/lessons';
 import { bundleFor } from '@/content/registry';
 import { storiesFor } from '@/content/stories';
 import { conceptTa, trackTa } from '@/lib/i18n/localize';
@@ -15,7 +17,6 @@ interface PageProps {
   params: Promise<{ slug: string[] }>;
 }
 
-/** Every concept gets a page, including the ones still on the roadmap. */
 export function generateStaticParams() {
   return ALL_CONCEPTS.map((c) => ({ slug: c.id.split('/') }));
 }
@@ -24,13 +25,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const concept = conceptById(slug.join('/'));
   if (!concept) return { title: 'Not found — Trace' };
-  const analogy = storiesFor(concept.id)?.[0]?.analogy;
-  return {
-    title: `${concept.title} — Trace`,
-    description: analogy ? `Explained as ${analogy}. ${concept.hook}` : concept.hook,
-  };
+  return { title: `${concept.title} — Trace`, description: concept.hook };
 }
 
+/**
+ * A topic, read top to bottom.
+ *
+ * The written lesson is the page. The animation, when one exists, is a
+ * collapsed block underneath — a second way of looking at the same steps for
+ * anyone who wants it, and never something you have to operate first.
+ */
 export default async function ConceptPage({ params }: PageProps) {
   const { slug } = await params;
   const conceptId = slug.join('/');
@@ -42,9 +46,10 @@ export default async function ConceptPage({ params }: PageProps) {
   const bundle = bundleFor(conceptId);
   const nav = navFor(conceptId);
   const ta = conceptTa(conceptId);
+  const written = writtenLesson(conceptId);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-8 sm:px-6 sm:py-12">
+    <main className="mx-auto max-w-2xl px-5 py-8 sm:px-6 sm:py-12">
       <MarkVisited conceptId={conceptId} />
       <PathCrumb
         nav={nav}
@@ -52,7 +57,7 @@ export default async function ConceptPage({ params }: PageProps) {
         trackNameTa={track ? trackTa(track.id)?.name : undefined}
       />
 
-      <header className="mb-6">
+      <header className="mb-8">
         <CText
           en={concept.title}
           ta={ta?.title}
@@ -63,49 +68,27 @@ export default async function ConceptPage({ params }: PageProps) {
           en={concept.hook}
           ta={ta?.hook}
           as="p"
-          className="text-mid mt-3 mb-0 text-[14.5px] leading-relaxed"
+          className="text-mid mt-3 mb-0 text-[15px] leading-relaxed"
         />
       </header>
 
-      {stories && stories.length > 0 ? (
-        <StoryPlayer stories={stories} />
-      ) : (
-        <div className="card p-6">
-          <UIText k="noStoryTitle" as="p" className="text-accent m-0 text-[12px] font-semibold" />
-          <UIText
-            k="noStoryBody"
-            as="p"
-            className="text-mid mt-2 mb-0 max-w-xl text-[13.5px] leading-relaxed"
-          />
-        </div>
-      )}
+      <LessonSection
+        written={written}
+        stories={stories}
+        prompts={concept.prompts}
+        promptsTa={ta?.prompts}
+      />
 
-      {concept.prompts && concept.prompts.length > 0 && (
-        <section className="mt-8">
-          <UIText
-            k="questionsTitle"
-            as="h2"
-            className="text-faint m-0 mb-3 text-[11px] font-semibold tracking-wide uppercase"
-          />
-          <ul className="m-0 list-none space-y-2 p-0">
-            {concept.prompts.map((p, i) => (
-              <li key={p} className="card flex items-start gap-3 px-4 py-3">
-                <span className="text-accent mt-0.5 text-[12px] font-semibold">{i + 1}</span>
-                <CText
-                  en={p}
-                  ta={ta?.prompts?.[i]}
-                  className="text-ink text-[13.5px] leading-snug"
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+      {stories && stories.length > 0 && (
+        <OptionalAnimation>
+          <StoryPlayer stories={stories} />
+        </OptionalAnimation>
       )}
 
       {bundle && (
-        <AdvancedSection>
+        <OptionalAnimation technical>
           <ScenarioSwitcher scenarios={bundle.scenarios} />
-        </AdvancedSection>
+        </OptionalAnimation>
       )}
 
       <PathNav nav={nav} />

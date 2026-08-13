@@ -15,16 +15,16 @@ const EN = {
   themeToDark: 'Dark',
 
   homeEyebrow: 'Interview preparation',
-  homeTitle: 'Understand it as a story. Then say it like an engineer.',
+  homeTitle: 'Every topic in simple steps. Then the words to say in the interview.',
   homeLead:
-    'Every concept here is a short animation you step through — a restaurant, a phone book, a kitchen with one knife. Once the picture lands, you get the exact words to use in the interview, and the real code underneath if you want it.',
+    'Open a topic and read it straight down: numbered steps in plain language, a short piece of real C# where it helps, then the points to remember and the answers to give. Nothing to press. An animation is there underneath if you want a second way of seeing it.',
   homeWhere: 'Where are you right now?',
   homeInDepth: 'In depth right now',
   homeCsharpTitle: 'C# — the whole ladder, beginner to expert',
   homeCsharpBody: 'What a variable actually holds, all the way to allocation-free parsing.',
   homeHow1: 'Pick fresher or experienced — that decides the order you meet things in.',
-  homeHow2: 'Work down the path. Each concept is one animation, five to eight steps.',
-  homeHow3: 'Read the "say this" lines at the end. That is the interview answer, in sentences.',
+  homeHow2: 'Open a topic and read it top to bottom — five to eight short numbered steps.',
+  homeHow3: 'Finish with "Remember these" and the interview questions. That is what you say out loud.',
   conceptsReady: 'concepts ready',
 
   pathYours: 'Your {level} path',
@@ -45,6 +45,15 @@ const EN = {
   crumbHome: 'home',
   crumbYourPath: 'your path',
   crumbOf: 'of',
+
+  lessonInOneLine: 'In one line',
+  lessonStepsTitle: 'Learn it in {count} simple steps',
+  lessonRemember: 'Remember these',
+  lessonRememberLead: 'Short enough to hold in your head walking into the room.',
+  lessonQaTitle: 'Interview questions',
+  lessonWatch: 'Optional: watch this as an animation',
+  lessonWatchLead: 'The same steps as a scene you can play, with the characters speaking.',
+  lessonNotWritten: 'This topic is on the list but has not been written yet.',
 
   playerThinkOf: 'Think of it like',
   playerStep: 'Step',
@@ -89,9 +98,9 @@ const TA: Partial<Record<UIKey, string>> = {
   themeToDark: 'இருள்',
 
   homeEyebrow: 'நேர்காணல் தயாரிப்பு',
-  homeTitle: 'முதலில் கதையாகப் புரிந்து கொள்ளுங்கள். பிறகு பொறியாளராகச் சொல்லுங்கள்.',
+  homeTitle: 'ஒவ்வொரு தலைப்பும் எளிய படிகளில். பிறகு நேர்காணலில் சொல்ல வேண்டிய வார்த்தைகள்.',
   homeLead:
-    'இங்கே ஒவ்வொரு தலைப்பும் நீங்கள் படிப்படியாகப் பார்க்கும் ஒரு சிறு அனிமேஷன் — ஒரு உணவகம், ஒரு தொலைபேசிப் புத்தகம், ஒரே கத்தி உள்ள ஒரு சமையலறை. படம் மனதில் பதிந்ததும், நேர்காணலில் சொல்ல வேண்டிய சரியான வார்த்தைகள் கிடைக்கும்; வேண்டுமானால் அதற்குப் பின்னால் உள்ள உண்மையான குறியீடும் கிடைக்கும்.',
+    'ஒரு தலைப்பைத் திறந்து நேராகப் படியுங்கள்: எளிய மொழியில் எண்ணிடப்பட்ட படிகள், தேவையான இடத்தில் ஒரு சிறு C# குறியீடு, பிறகு நினைவில் வைக்க வேண்டியவை மற்றும் சொல்ல வேண்டிய பதில்கள். எதையும் அழுத்த வேண்டியதில்லை. வேறு விதமாகப் பார்க்க விரும்பினால் கீழே ஒரு அனிமேஷன் உள்ளது.',
   homeWhere: 'நீங்கள் இப்போது எந்த நிலையில் இருக்கிறீர்கள்?',
   homeInDepth: 'இப்போது ஆழமாக',
   homeCsharpTitle: 'C# — அடிப்படையிலிருந்து நிபுணர் வரை முழு ஏணி',
@@ -99,9 +108,9 @@ const TA: Partial<Record<UIKey, string>> = {
     'ஒரு மாறி உண்மையில் எதை வைத்திருக்கிறது என்பதிலிருந்து, ஒதுக்கீடே இல்லாத பாகுபடுத்தல் வரை.',
   homeHow1: 'புதியவரா அனுபவம் உள்ளவரா என்று தேர்ந்தெடுங்கள் — அதுவே தலைப்புகளின் வரிசையை முடிவு செய்கிறது.',
   homeHow2:
-    'பட்டியலில் வரிசையாக இறங்குங்கள். ஒவ்வொரு தலைப்பும் ஒரு அனிமேஷன், ஐந்து முதல் எட்டு படிகள்.',
+    'ஒரு தலைப்பைத் திறந்து மேலிருந்து கீழ் வரை படியுங்கள் — ஐந்து முதல் எட்டு சுருக்கமான படிகள்.',
   homeHow3:
-    'இறுதியில் உள்ள "இதைச் சொல்லுங்கள்" வரிகளைப் படியுங்கள். அதுதான் வாக்கியங்களாக உள்ள நேர்காணல் பதில்.',
+    '"இவற்றை நினைவில் வையுங்கள்" மற்றும் நேர்காணல் கேள்விகளுடன் முடியுங்கள். அதுதான் நீங்கள் சொல்ல வேண்டியது.',
   conceptsReady: 'தலைப்புகள் தயார்',
 
   pathYours: 'உங்கள் {level} பாதை',
@@ -123,6 +132,15 @@ const TA: Partial<Record<UIKey, string>> = {
   crumbHome: 'முகப்பு',
   crumbYourPath: 'உங்கள் பாதை',
   crumbOf: '/',
+
+  lessonInOneLine: 'ஒரே வரியில்',
+  lessonStepsTitle: '{count} எளிய படிகளில் கற்றுக்கொள்ளுங்கள்',
+  lessonRemember: 'இவற்றை நினைவில் வையுங்கள்',
+  lessonRememberLead: 'அறைக்குள் நுழையும்போது மனதில் வைத்திருக்கும் அளவு சுருக்கமானவை.',
+  lessonQaTitle: 'நேர்காணல் கேள்விகள்',
+  lessonWatch: 'விருப்பம்: இதை அனிமேஷனாகப் பாருங்கள்',
+  lessonWatchLead: 'அதே படிகள், கதாபாத்திரங்கள் பேசும் ஒரு காட்சியாக.',
+  lessonNotWritten: 'இந்தத் தலைப்பு பட்டியலில் உள்ளது, ஆனால் இன்னும் எழுதப்படவில்லை.',
 
   playerThinkOf: 'இதை இப்படி நினைத்துக் கொள்ளுங்கள்:',
   playerStep: 'படி',

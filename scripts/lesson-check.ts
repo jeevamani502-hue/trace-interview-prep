@@ -1,0 +1,10 @@
+import { ALL_CONCEPTS } from '../content/curriculum';
+import { hasWrittenLesson } from '../content/lessons';
+import { hasStory } from '../content/stories';
+const cs = ALL_CONCEPTS.filter((c) => c.id.startsWith('csharp/'));
+const withLesson = cs.filter((c) => hasWrittenLesson(c.id) || hasStory(c.id));
+const without = cs.filter((c) => !hasWrittenLesson(c.id) && !hasStory(c.id));
+console.log(`C# concepts:            ${cs.length}`);
+console.log(`have a written lesson:  ${withLesson.length}`);
+console.log(`still empty:            ${without.length}`);
+if (without.length) console.log('  ' + without.map((c) => c.id).join('\n  '));

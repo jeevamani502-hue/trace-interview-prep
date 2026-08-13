@@ -100,16 +100,20 @@ export function PathNav({ nav }: { nav: ConceptNav }) {
 }
 
 /**
- * The code trace, collapsed by default and opened for readers who said they are
- * experienced. Static HTML cannot know that, so it opens after mount.
+ * Anything that is not the written lesson: the animation, and the code trace.
+ *
+ * Collapsed by default for everybody. The lesson above is the page — these are
+ * a second way of looking at the same steps, offered rather than imposed.
  */
-export function AdvancedSection({ children }: { children: React.ReactNode }) {
-  const level = useLevel();
+export function OptionalAnimation({
+  children,
+  technical = false,
+}: {
+  children: React.ReactNode;
+  technical?: boolean;
+}) {
   const t = useUI();
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (level === 'experienced') setOpen(true);
-  }, [level]);
 
   return (
     <details
@@ -117,11 +121,13 @@ export function AdvancedSection({ children }: { children: React.ReactNode }) {
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
       className="card mt-8 overflow-hidden"
     >
-      <summary className="text-mid hover:text-accent cursor-pointer px-5 py-4 text-[13.5px]">
-        {t('technicalTitle')}
+      <summary className="text-mid hover:text-accent cursor-pointer px-5 py-4 text-[14px]">
+        {open ? '−' : '+'} {technical ? t('technicalTitle') : t('lessonWatch')}
       </summary>
       <div className="px-5 pb-5">
-        <p className="text-faint mt-0 mb-4 text-[12.5px]">{t('technicalLead')}</p>
+        <p className="text-faint mt-0 mb-4 text-[12.5px]">
+          {technical ? t('technicalLead') : t('lessonWatchLead')}
+        </p>
         {children}
       </div>
     </details>
