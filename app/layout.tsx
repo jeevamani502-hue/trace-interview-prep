@@ -42,10 +42,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <UIText k="navFresher" />
                 </Link>
                 <Link
-                  href="/path/experienced"
+                  href="/practice"
+                  className="hover:text-ink hover:bg-surface2 rounded-full px-2.5 py-1.5 no-underline transition-colors"
+                >
+                  <UIText k="navPractice" />
+                </Link>
+                <Link
+                  href="/create"
                   className="hover:text-ink hover:bg-surface2 hidden rounded-full px-2.5 py-1.5 no-underline transition-colors sm:inline"
                 >
-                  <UIText k="navExperienced" />
+                  <UIText k="navAdd" />
                 </Link>
               </nav>
 

@@ -17,6 +17,40 @@ const nextConfig = {
   // resolves nested routes without extension guessing.
   trailingSlash: true,
   images: { unoptimized: true },
+
+  /**
+   * The Anthropic SDK reaches for `node:fs` and `node:path` to resolve OAuth
+   * profiles from disk. In the browser we always pass an explicit key, so that
+   * path is dead code — but webpack still has to resolve it. Strip the `node:`
+   * scheme so the requests become ordinary module names, then map those to
+   * `false` for the client bundle.
+   */
+  webpack: (config, { isServer, webpack }) => {
+    if (!isServer) {
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(/^node:/, (resource) => {
+          resource.request = resource.request.replace(/^node:/, '');
+        }),
+      );
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        os: false,
+        crypto: false,
+        stream: false,
+        child_process: false,
+        util: false,
+        url: false,
+        http: false,
+        https: false,
+        zlib: false,
+        net: false,
+        tls: false,
+      };
+    }
+    return config;
+  },
 };
 
 export default nextConfig;

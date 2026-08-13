@@ -44,6 +44,19 @@ export default function HomePage() {
         </Link>
       )}
 
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Link href="/practice" className="card card-hover block p-5 no-underline">
+          <span className="mb-3 block text-[26px]">🎤</span>
+          <UIText k="homePracticeTitle" as="h3" className="text-ink mt-0 mb-1.5 text-[18px]" />
+          <UIText k="homePracticeBody" as="p" className="text-mid m-0 text-[13px] leading-relaxed" />
+        </Link>
+        <Link href="/create" className="card card-hover block p-5 no-underline">
+          <span className="mb-3 block text-[26px]">✨</span>
+          <UIText k="homeAddTitle" as="h3" className="text-ink mt-0 mb-1.5 text-[18px]" />
+          <UIText k="homeAddBody" as="p" className="text-mid m-0 text-[13px] leading-relaxed" />
+        </Link>
+      </div>
+
       <ol className="m-0 mt-12 list-none space-y-3 p-0">
         {(['homeHow1', 'homeHow2', 'homeHow3'] as const).map((k, i) => (
           <li key={k} className="flex gap-3.5">
